@@ -49,7 +49,7 @@ This flexibility means that you will need to make some decisions about what kind
 3. __What are you counting as part of your website’s impact?__ Where does your website create an environmental impact? The most obvious sources are the electricity usage of your users accessing the site, and of your servers hosting and processing data. There’s also the electricity used by developers when writing, testing and deploying code and all the resources used in creating the devices used to develop, host or access the website.
 4. __How are you going to divide up your project?__ When calculating the impact of your website, the Impact Framework suggests dividing up the site into different components and calculating the impact of each of these separately. In the diagram below, this means: data center emissions, networks, devices and production.
 
-![alt text](link to Mike's component diagram)
+![Website Measurement Components Diagram - Data Center, Networks, Devices, and Production](https://github.com/heaversm/carbonhack-if/blob/main/wiki/diagram.webp)
 
 The diagram (based on [these](https://fershad.com/writing/thinking-about-a-way-to-estimate-website-energy-use/) [articles](https://fershad.com/writing/why-are-you-estimating-digital-carbon-emissions/) from Fershad Irani and data from [here](https://sustainablewebdesign.org/calculating-digital-emissions/)) outlines options for calculating the impact of a website. The Impact Framework is an example of using the Consequential model for estimation, as it involves considering the impact of each component individually.
 
