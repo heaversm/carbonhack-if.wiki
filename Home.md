@@ -61,17 +61,17 @@ Unfortunately, there’s no magic device we can plug into a user’s computer or
 
 Researchers have developed a number of ‘plugins’, which are tools that perform these calculations. For example, the [SCI-O](https://github.com/Green-Software-Foundation/if-plugins/blob/main/src/lib/sci-o/README.md) plugin from the Green Software Foundation calculates the carbon emitted by an application. This is based on information the user provides about energy used by the application and the carbon intensity of the electricity grid while the application was used.
 
-![SCI-O diagram](image_1.jpeg)
+![SCI-O diagram](https://github.com/heaversm/carbonhack-if/blob/main/wiki/image_1.jpeg)
 
 In a different example, the TEADS AWS plugin calculates both the energy (in kWh) used by an Amazon Web Services server while running a site over a particular time period and the carbon used in creating and disposing of the server. This is based on the type of server instance, the percentage CPU usage and the length of time measured. 
 
-![TEADS-AWS diagram](image_2.jpeg)
+![TEADS-AWS diagram](https://github.com/heaversm/carbonhack-if/blob/main/wiki/image_2.jpeg)
 
 The Impact Framework is composable - so you can take the output of one plugin and feed it into another: for example, taking the energy calculation from the TEADS-AWS plugin and using it as an input in the SCI-O plugin.
 
 Here’s an example of a pipeline with three plugins used to calculate the carbon emissions for a website hosted on AWS. The final plugin in the chain brings together the embodied carbon from the first plugin and the operational carbon from the second, along with information about the time spent and the user’s choice of ‘functional unit’. It uses these to work out not only the total carbon emissions during the period, but also the carbon emissions per functional unit.  
 
-![full pipeline](image_3.jpeg)
+![full pipeline](https://github.com/heaversm/carbonhack-if/blob/main/wiki/image_3.jpeg)
 
 #### How do I choose plugins?
 Firstly, have a look at what plugins are available. Plugins maintained by the Green Software Foundation are listed in their [if-models](https://github.com/Green-Software-Foundation/if-plugins) repository. In the early days of the Impact Framework, other organizations’ plugins were put in the [if-unofficial-models](https://github.com/Green-Software-Foundation/if-unofficial-plugins/) repository, but increasingly these are now found in organizations’ own GitHub spaces. See [this list](https://if.greensoftware.foundation/reference/plugins) compiled by the Green Software Foundation for a summary of what’s currently available.
@@ -84,7 +84,7 @@ Of course, you may not be able to find the perfect plugin for your website. You 
 
 A good place to start is looking into existing examples of pipelines that you can use or adapt. You can find sample pipelines in the example manifests shared by the [Green Software Foundation](https://github.com/Green-Software-Foundation/if/tree/main/examples/manifests). Many of the plugin developers have also shared example pipelines and manifests. For example, if you are interested in estimating the impact of your webpage across all segments of the internet (from consumer device use, network use, data center use and hardware production), the [if-webpage-plugins](https://github.com/wr24-greenit/if-webpage-plugins/) repo has a [sample pipeline](https://github.com/wr24-greenit/if-webpage-plugins/blob/main/example-manifests/measure-webpage.yml#L30).
 
-![timer-start to measure-webpage to timer-stop  to  green-hosting  to co2js](image_4.jpeg)
+![timer-start to measure-webpage to timer-stop  to  green-hosting  to co2js](https://github.com/heaversm/carbonhack-if/blob/main/wiki/image_4.jpeg)
 
 The measure-webpage and green-hosting plugin gather information that is needed to estimate the carbon impact of your webpage. These parameters are then passed to the [sustainable web design model](https://sustainablewebdesign.org/calculating-digital-emissions/) (swd) that is included in the co2js plugin. You can configure further optional parameters of the swd model as you see fit for your use case (see [co2js README](https://github.com/Green-Software-Foundation/if-unofficial-plugins/blob/main/src/lib/co2js/README.md)). This pipeline follows the same approach as for example [websitecarbon.com](http://websitecarbon.com) and [ecograder.com](http://ecograder.com). It has the advantage that you can fully configure the parameters that go into your swd model / co2js plugin and make them transparent in the manifest file. The MeasureWebpage Plugin also makes an attempt to approximate the amount of reloaded data on a repeat visit. And if you wish you can also generate an additional lighthouse report.
 The timer steps are auxiliary methods that create an accurate timestamp and duration for your measurement.
@@ -92,11 +92,11 @@ For further details on the estimation approach of the swd model, check out this 
 
 Alternatively, if you are investigating the impact of your website server, you could start with the [pipeline](https://github.com/heaversm/carbonhack-if/blob/main/manifest-input/manifest-in.yaml#L61) from our [video](https://youtu.be/5WImTN8840E). This calculates the carbon dioxide equivalent that would be emitted by a theoretical cloud-hosted application. Here’s the existing pipeline: 
 
-![mock-observations to group-by to time-sync to cloud-metadata to watttime to teads-curve to operational-carbon](image_5.jpeg)
+![mock-observations to group-by to time-sync to cloud-metadata to watttime to teads-curve to operational-carbon](https://github.com/heaversm/carbonhack-if/blob/main/wiki/image_5.jpeg)
 
 If you were going to adapt this pipeline, you could replace the mock-observations plugin with real observations from your own website server. Or, if you want to expand the outputs of the pipeline to account for embodied carbon and calculate a [Software Carbon Intensity Framework (SCI)](https://sci-guide.greensoftware.foundation/) impact, you could use elements from [this pipeline](https://github.com/Green-Software-Foundation/if/blob/main/examples/manifests/pipeline-demo-1.yml#L43).
 
-![sci-e to sci-m to sci-o to time-sync to sci](image_6.jpeg)
+![sci-e to sci-m to sci-o to time-sync to sci](https://github.com/heaversm/carbonhack-if/blob/main/wiki/image_6.jpeg)
 
 The other option is to create a pipeline for your plugins from scratch. Once you have chosen the plugins you need, you can find others by looking at the data inputted or outputted. Either find plugins that can provide the data your plugin needs, or ones that can transform the data your plugin generates. Do this step by step and you can build a pipeline from data you can observe to a specific impact calculation (e.g. of grams of carbon per network request).
 
